@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SAP MM Request & Issue Tracker</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f4f6f9;--s:#fff;--s2:#eef1f5;--tx:#111827;--tx2:#667085;--bd:#e2e6ec;--ac:#0a6ed1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1217;--s:#171c23;--s2:#1f2630;--tx:#e8ecf1;--tx2:#97a1b0;--bd:#2a323d;--ac:#4aa3ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1217;--s:#171c23;--s2:#1f2630;--tx:#e8ecf1;--tx2:#97a1b0;--bd:#2a323d;--ac:#4aa3ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+.bg-s{background:var(--s)}.bg-s2{background:var(--s2)}.tx2{color:var(--tx2)}.bd{border:1px solid var(--bd)}.bdb{border-bottom:1px solid var(--bd)}
+.ac{background:var(--ac);color:#fff}
+.inp{width:100%;border:1px solid var(--bd);background:var(--s);color:var(--tx);border-radius:8px;padding:7px 10px;font-size:14px}
+.inp:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.dpk{position:relative;display:inline-flex;width:20px;height:20px;margin-left:2px;align-items:center;justify-content:center;color:var(--tx2)}
+.dpk.abs{position:absolute;right:8px;top:50%;margin-top:-10px}
+.dpk svg{pointer-events:none}
+.dpk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
+.dpk input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useMemo,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+const SAP_LOGO="data:image/png;base64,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";
+
+// Ikon Lucide (inline SVG)
+const I={
+plus:'<path d="M5 12h14M12 5v14"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+trash:'<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+bug:'<path d="m8 2 1.88 1.88M14.12 3.88 16 2M9 7.13v-1a3 3 0 1 1 6 0v1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4"/>',
+buoy:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>',
+circle:'<circle cx="12" cy="12" r="10"/>',
+loader:'<path d="M12 2v4M16.2 7.8l2.9-2.9M18 12h4M16.2 16.2l2.9 2.9M12 18v4M4.9 19.1l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/>',
+flask:'<path d="M10 2v7.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V2M8.5 2h7M7 16h10"/>',
+check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+calendar:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+sliders:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
+save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/>',
+folder:'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+code:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+pause:'<circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/>',
+xcircle:'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
+user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+checklist:'<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>',
+alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/>'
+};
+const Icon=({n,s=16})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML=${{__html:I[n]}}/>`;
+
+const TODO_HTML="<!DOCTYPE html>\n<html lang=\"id\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>To Do List (Excel)<\/title>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js\"><\/script>\n<style>\n:root{\n  --bg:#f3f5f2; --surface:#ffffff; --text:#1d2a24; --muted:#66756d; --line:#d8dfda;\n  --accent:#1f6f54; --accent-text:#ffffff; --danger:#b3382c;\n  --hi:#b3382c; --mid:#b7791f; --lo:#4a7c8c; --warn:#e08a00; --warn-text:#1a1200;\n}\n@media (prefers-color-scheme: dark){\n  :root:not([data-theme=\"light\"]){\n    --bg:#141a17; --surface:#1d2521; --text:#e6ede9; --muted:#93a39a; --line:#2f3b35;\n    --accent:#4cb08a; --accent-text:#0e1713; --danger:#e07366;\n    --hi:#e07366; --mid:#e0a94f; --lo:#7bb3c4; --warn:#f0a73a; --warn-text:#1a1200;\n  }\n}\n*{box-sizing:border-box}\nhtml,body{margin:0}\nbody{\n  font-family:\"Segoe UI\",system-ui,-apple-system,Roboto,sans-serif;\n  background:var(--bg); color:var(--text); line-height:1.5;\n  padding:24px 16px 48px;\n}\nmain{max-width:720px;margin:0 auto}\nh1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}\n.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}\n.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}\nbutton,input,select{font:inherit;color:inherit}\nbutton{\n  border:1px solid var(--line);background:var(--surface);padding:8px 14px;\n  border-radius:8px;cursor:pointer;\n}\nbutton:hover{border-color:var(--accent)}\nbutton.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}\nbutton:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.file{margin-left:auto;font-size:.85rem;color:var(--muted)}\n.file b{color:var(--text)}\nform.add{\n  display:grid;grid-template-columns:150px 1fr auto;gap:8px;margin-bottom:16px;\n}\nform.add .wide{grid-column:1/-1}\nform.add input,form.add select,form.add textarea,dialog input,dialog select,dialog textarea{\n  border:1px solid var(--line);background:var(--surface);padding:9px 12px;border-radius:8px;min-width:0;width:100%;\n}\ntextarea{resize:vertical;font:inherit;color:inherit}\n@media (max-width:560px){form.add{grid-template-columns:1fr 1fr}form.add button{grid-column:1/-1}}\n.datebox{position:relative;min-width:0}\n.datebox input[type=text]{padding-right:42px}\n.datebox .cal{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:none;padding:6px;line-height:0;color:var(--muted);border-radius:6px}\n.datebox .cal:hover{color:var(--accent)}\n.datebox input[type=date]{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;padding:0;border:0;pointer-events:none}\n.remarks{color:var(--muted);font-size:.9rem;white-space:pre-wrap;word-break:break-word;margin-top:2px}\nli.done .remarks{text-decoration:line-through}\ndialog label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}\ndialog .row{display:flex;gap:8px;margin-top:16px}\n.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}\n.tabs{display:flex;gap:4px}\n.tabs button{padding:6px 12px;font-size:.9rem}\n.tabs button[aria-pressed=\"true\"]{background:var(--text);color:var(--bg);border-color:var(--text)}\n.tools input{flex:1;min-width:140px;border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:8px}\nul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}\nli{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-top:1px solid var(--line)}\nli:first-child{border-top:0}\nli input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}\n.body{flex:1;min-width:0}\n.title{word-break:break-word}\nli.done .title{text-decoration:line-through;color:var(--muted)}\n.meta{display:flex;gap:10px;font-size:.8rem;color:var(--muted);margin-top:2px;flex-wrap:wrap}\n.pri{font-weight:600}\n.pri.Tinggi{color:var(--hi)}.pri.Sedang{color:var(--mid)}.pri.Rendah{color:var(--lo)}\n.late{color:var(--danger);font-weight:600}\n.act{display:flex;gap:4px;flex:none}\n.act button{padding:4px 9px;font-size:.82rem}\n.act .del:hover{border-color:var(--danger);color:var(--danger)}\n.empty{padding:28px 16px;text-align:center;color:var(--muted)}\n.foot{display:flex;justify-content:space-between;margin-top:12px;font-size:.88rem;color:var(--muted);gap:8px;flex-wrap:wrap}\n.foot button{border:0;background:none;padding:0;color:var(--muted);text-decoration:underline}\ndialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:20px;width:min(360px,92vw)}\ndialog::backdrop{background:rgba(0,0,0,.45)}\ndialog h2{font-size:1.1rem;margin:0 0 4px}\ndialog p{margin:0 0 14px;color:var(--muted);font-size:.88rem}\ndialog .opts{display:grid;gap:8px}\ndialog .opts button{text-align:left;padding:10px 14px}\ndialog .close{margin-top:10px;border:0;background:none;color:var(--muted);text-decoration:underline;padding:0}\nbutton.primary.dirty{background:var(--warn);border-color:var(--warn);color:var(--warn-text)}\n.badge{font-size:.8rem;font-weight:600;color:var(--warn-text);background:var(--warn);padding:3px 9px;border-radius:999px}\n.badge[hidden]{display:none}\n.note{margin:10px 0 0;font-size:.8rem;color:var(--muted)}\n#toast{\n  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);\n  background:var(--text);color:var(--bg);padding:9px 16px;border-radius:8px;\n  opacity:0;pointer-events:none;transition:opacity .2s;font-size:.9rem;max-width:90vw;\n}\n#toast.show{opacity:1}\n<\/style>\n<\/head>\n<body>\n<main>\n  <h1>To Do List<\/h1>\n  <p class=\"sub\">Data disimpan di file Excel (.xlsx) di komputer Anda, tanpa database.<\/p>\n\n  <div class=\"bar\">\n    <button id=\"btnOpen\">Buka file Excel<\/button>\n    <button id=\"btnSave\" class=\"primary\">Simpan ke Excel<\/button>\n    <button id=\"btnSend\">Kirim<\/button>\n    <span class=\"badge\" id=\"dirtyBadge\" hidden>Belum disimpan ke Excel<\/span>\n    <span class=\"file\" id=\"fileInfo\">Belum ada file terhubung<\/span>\n    <input type=\"file\" id=\"fileInput\" accept=\".xlsx,.xls\" hidden>\n  <\/div>\n\n  <form class=\"add\" id=\"addForm\">\n    <input type=\"text\" id=\"fTitle\" class=\"wide\" placeholder=\"Tulis tugas baru\" required maxlength=\"200\" aria-label=\"Tugas\">\n    <textarea id=\"fRemarks\" class=\"wide\" rows=\"2\" maxlength=\"1000\" placeholder=\"Remarks: jelaskan detail tugas (opsional)\" aria-label=\"Remarks\"><\/textarea>\n    <select id=\"fPri\" aria-label=\"Prioritas\">\n      <option>Tinggi<\/option><option selected>Sedang<\/option><option>Rendah<\/option>\n    <\/select>\n    <div class=\"datebox\">\n      <input type=\"text\" id=\"fDue\" placeholder=\"Tenggat dd/mm/yyyy\" inputmode=\"numeric\" maxlength=\"10\" aria-label=\"Tenggat (dd/mm/yyyy)\">\n      <button type=\"button\" class=\"cal\" id=\"fCal\" aria-label=\"Buka kalender\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/><\/svg><\/button>\n      <input type=\"date\" id=\"fPick\" tabindex=\"-1\" aria-hidden=\"true\">\n    <\/div>\n    <button class=\"primary\" type=\"submit\">Tambah<\/button>\n  <\/form>\n\n  <div class=\"tools\">\n    <div class=\"tabs\" id=\"tabs\">\n      <button data-f=\"all\" aria-pressed=\"true\">Semua<\/button>\n      <button data-f=\"active\" aria-pressed=\"false\">Aktif<\/button>\n      <button data-f=\"done\" aria-pressed=\"false\">Selesai<\/button>\n    <\/div>\n    <input type=\"search\" id=\"q\" placeholder=\"Cari tugas\" aria-label=\"Cari tugas\">\n  <\/div>\n\n  <ul id=\"list\"><\/ul>\n\n  <div class=\"foot\">\n    <span id=\"count\"><\/span>\n    <button id=\"btnClear\">Hapus yang selesai<\/button>\n  <\/div>\n  <p class=\"note\" id=\"backupInfo\"><\/p>\n<\/main>\n<dialog id=\"editDlg\">\n  <h2>Ubah tugas<\/h2>\n  <label for=\"eTitle\">Tugas<\/label>\n  <input type=\"text\" id=\"eTitle\" maxlength=\"200\">\n  <label for=\"eRemarks\">Remarks<\/label>\n  <textarea id=\"eRemarks\" rows=\"4\" maxlength=\"1000\"><\/textarea>\n  <label for=\"ePri\">Prioritas<\/label>\n  <select id=\"ePri\"><option>Tinggi<\/option><option>Sedang<\/option><option>Rendah<\/option><\/select>\n  <label for=\"eDue\">Tenggat (dd/mm/yyyy)<\/label>\n  <div class=\"datebox\">\n    <input type=\"text\" id=\"eDue\" inputmode=\"numeric\" maxlength=\"10\" placeholder=\"dd/mm/yyyy\">\n    <button type=\"button\" class=\"cal\" id=\"eCal\" aria-label=\"Buka kalender\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/><\/svg><\/button>\n    <input type=\"date\" id=\"ePick\" tabindex=\"-1\" aria-hidden=\"true\">\n  <\/div>\n  <div class=\"row\">\n    <button class=\"primary\" id=\"eSave\" type=\"button\">Simpan<\/button>\n    <button id=\"eCancel\" type=\"button\">Batal<\/button>\n  <\/div>\n<\/dialog>\n<dialog id=\"sendDlg\">\n  <h2>Kirim To Do List<\/h2>\n  <p>Dikirim sebagai teks, tanpa mengunduh file.<\/p>\n  <div class=\"opts\">\n    <button data-to=\"wa\">WhatsApp<\/button>\n    <button data-to=\"outlook\">Outlook<\/button>\n    <button data-to=\"3cx\">3CX (salin teks lalu buka 3CX)<\/button>\n    <button data-to=\"copy\">Salin teks saja<\/button>\n  <\/div>\n  <button class=\"close\" id=\"sendClose\" type=\"button\">Batal<\/button>\n  <button class=\"close\" id=\"cx3Set\" type=\"button\" style=\"margin-left:12px\">Atur alamat 3CX<\/button>\n<\/dialog>\n<div id=\"toast\" role=\"status\"><\/div>\n\n<script>\n(function(){\n  var KEY = 'todolist-excel-v2', OLD_KEY = 'todolist-excel-v1';\n  var BASE_TITLE = document.title;\n  var dirty = false, lastBackup = 0;\n  var tasks = [];\n  var filter = 'all';\n  var handle = null; // File System Access handle (Chrome/Edge)\n  var hasFSA = 'showSaveFilePicker' in window;\n  var $ = function(id){ return document.getElementById(id); };\n\n  /* ---------- util ---------- */\n  function toast(msg){\n    var t = $('toast'); t.textContent = msg; t.classList.add('show');\n    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2400);\n  }\n  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }\n  function pad(n){ return (n < 10 ? '0' : '') + n; }\n  function today(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }\n  function fmtDate(iso){ return iso.slice(8,10) + '/' + iso.slice(5,7) + '/' + iso.slice(0,4); }\n  function isoOf(dmy){ return dmy.slice(6,10) + '-' + dmy.slice(3,5) + '-' + dmy.slice(0,2); }\n  function normDate(v){\n    v = String(v || '').trim(); var m;\n    if((m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(v))) return m[3] + '/' + m[2] + '/' + m[1];\n    if((m = /^(\\d{1,2})[\\/\\-.](\\d{1,2})[\\/\\-.](\\d{4})$/.exec(v))) return pad(+m[1]) + '/' + pad(+m[2]) + '/' + m[3];\n    return '';\n  }\n  function validDate(v){\n    if(!v) return true;\n    var m = /^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/.exec(v); if(!m) return false;\n    var d = new Date(+m[3], +m[2]-1, +m[1]);\n    return d.getFullYear() === +m[3] && d.getMonth() === +m[2]-1 && d.getDate() === +m[1];\n  }\n  function maskDate(el){\n    el.addEventListener('input', function(){\n      var d = el.value.replace(/\\D/g,'').slice(0,8), o = d;\n      if(d.length > 4) o = d.slice(0,2) + '/' + d.slice(2,4) + '/' + d.slice(4);\n      else if(d.length > 2) o = d.slice(0,2) + '/' + d.slice(2);\n      el.value = o;\n    });\n  }\n\n  /* ---------- cadangan di browser & indikator ---------- */\n  function hhmm(ts){ var d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }\n  function updateDirtyUI(){\n    var b = $('btnSave');\n    b.classList.toggle('dirty', dirty);\n    b.textContent = dirty ? 'Simpan ke Excel *' : 'Simpan ke Excel';\n    $('dirtyBadge').hidden = !dirty;\n    document.title = (dirty ? '* ' : '') + BASE_TITLE;\n    $('backupInfo').textContent = lastBackup\n      ? 'Cadangan otomatis di browser: ' + hhmm(lastBackup) + (dirty ? ' (belum disimpan ke file Excel)' : ' (sama dengan file Excel)')\n      : '';\n  }\n  function backup(){\n    lastBackup = Date.now();\n    try{ localStorage.setItem(KEY, JSON.stringify({v:2, ts:lastBackup, dirty:dirty, tasks:tasks})); }catch(e){}\n    updateDirtyUI();\n  }\n  function setDirty(v){ dirty = v; backup(); }\n  function restore(){\n    var data = null;\n    try{\n      var r = localStorage.getItem(KEY);\n      if(r){ var o = JSON.parse(r); data = o.tasks || []; dirty = !!o.dirty; lastBackup = o.ts || 0; }\n      else { var old = localStorage.getItem(OLD_KEY); if(old){ data = JSON.parse(old) || []; dirty = data.length > 0; } }\n      tasks = (data || []).map(function(t){\n        t.due = normDate(t.due); t.created = normDate(t.created) || fmtDate(today());\n        t.remarks = t.remarks || ''; return t;\n      });\n    }catch(e){ tasks = []; dirty = false; }\n  }\n  window.addEventListener('beforeunload', function(e){\n    if(dirty){ e.preventDefault(); e.returnValue = ''; return ''; }\n  });\n\n  /* ---------- Excel ---------- */\n  function buildWorkbook(){\n    var rows = tasks.map(function(t,i){\n      return {\n        No: i+1, Tugas: t.title, Remarks: t.remarks || '', Prioritas: t.pri, Tenggat: t.due || '',\n        Status: t.done ? 'Selesai' : 'Aktif', Dibuat: t.created || '', ID: t.id\n      };\n    });\n    var ws = XLSX.utils.json_to_sheet(rows, {header:['No','Tugas','Remarks','Prioritas','Tenggat','Status','Dibuat','ID']});\n    ws['!cols'] = [{wch:5},{wch:40},{wch:50},{wch:11},{wch:12},{wch:10},{wch:12},{wch:14}];\n    var wb = XLSX.utils.book_new();\n    XLSX.utils.book_append_sheet(wb, ws, 'Tugas');\n    return wb;\n  }\n  function parseWorkbook(buf){\n    var wb = XLSX.read(buf, {type:'array'});\n    var ws = wb.Sheets[wb.SheetNames[0]];\n    var rows = XLSX.utils.sheet_to_json(ws, {defval:'', raw:false});\n    return rows.filter(function(r){ return String(r.Tugas || '').trim(); }).map(function(r){\n      var pri = ['Tinggi','Sedang','Rendah'].indexOf(r.Prioritas) >= 0 ? r.Prioritas : 'Sedang';\n      return {\n        id: String(r.ID || uid()), title: String(r.Tugas).trim(), pri: pri,\n        remarks: String(r.Remarks || '').trim(),\n        due: normDate(r.Tenggat), done: String(r.Status).toLowerCase() === 'selesai',\n        created: normDate(r.Dibuat) || fmtDate(today())\n      };\n    });\n  }\n\n  function setFileInfo(){\n    $('fileInfo').innerHTML = handle\n      ? 'Tersimpan otomatis ke <b><\/b>'\n      : (hasFSA ? 'Belum ada file terhubung' : 'Klik Simpan untuk mengunduh .xlsx');\n    if(handle) $('fileInfo').querySelector('b').textContent = handle.name;\n  }\n\n  async function writeToHandle(){\n    var out = XLSX.write(buildWorkbook(), {bookType:'xlsx', type:'array'});\n    var w = await handle.createWritable();\n    await w.write(out); await w.close();\n  }\n  function download(){\n    XLSX.writeFile(buildWorkbook(), 'daftar-tugas.xlsx');\n    toast('File daftar-tugas.xlsx diunduh');\n  }\n\n  async function saveExcel(){\n    try{\n      if(hasFSA){\n        if(!handle){\n          handle = await window.showSaveFilePicker({\n            suggestedName:'daftar-tugas.xlsx',\n            types:[{description:'Excel', accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]\n          });\n          setFileInfo();\n        }\n        await writeToHandle();\n        setDirty(false);\n        toast('Tersimpan ke ' + handle.name);\n      } else { download(); setDirty(false); }\n    }catch(e){\n      if(e && e.name === 'AbortError') return;\n      toast('Gagal menyimpan: ' + (e.message || e));\n    }\n  }\n\n  function buildText(){\n    var lines = ['To Do List - ' + new Date().toLocaleDateString('id-ID')];\n    tasks.forEach(function(t,i){\n      lines.push((i+1) + '. [' + (t.done ? 'x' : ' ') + '] ' + t.title +\n        ' (' + t.pri + (t.due ? ', tenggat ' + t.due : '') + ')');\n      if(t.remarks) lines.push('    Remarks: ' + t.remarks.replace(/\\s*\\n\\s*/g, ' '));\n    });\n    lines.push('', tasks.filter(function(t){ return !t.done; }).length + ' aktif dari ' + tasks.length);\n    return lines.join('\\n');\n  }\n  function copyText(str){\n    function legacy(){\n      var ta = document.createElement('textarea'); ta.value = str;\n      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);\n      ta.select(); var ok = false;\n      try{ ok = document.execCommand('copy'); }catch(e){}\n      document.body.removeChild(ta); return ok;\n    }\n    if(navigator.clipboard && navigator.clipboard.writeText){\n      return navigator.clipboard.writeText(str).then(function(){ return true; }, function(){ return legacy(); });\n    }\n    return Promise.resolve(legacy());\n  }\n  var CX_KEY = 'todolist-3cx-url';\n  function getCx(force){\n    var u = ''; try{ u = localStorage.getItem(CX_KEY) || ''; }catch(e){}\n    if(!u || force){\n      var v = prompt('Alamat 3CX Web Client Anda (contoh: https://perusahaan.3cx.co.id:5001)', u);\n      if(!v) return u;\n      if(!/^https?:\\/\\//i.test(v)) v = 'https://' + v;\n      u = v.trim(); try{ localStorage.setItem(CX_KEY, u); }catch(e){}\n    }\n    return u;\n  }\n  function sendTo(kind){\n    var text = buildText();\n    var short = text.length > 1500 ? text.slice(0,1500) + '\\n...' : text;\n    if(kind === 'wa'){\n      window.open('https://wa.me/?text=' + encodeURIComponent(short), '_blank');\n    } else if(kind === 'outlook'){\n      copyText(text);\n      location.href = 'mailto:?subject=' + encodeURIComponent('To Do List') + '&body=' + encodeURIComponent(short);\n      toast('Outlook dibuka. Teks lengkap juga disalin ke clipboard.');\n    } else if(kind === '3cx'){\n      copyText(text).then(function(ok){\n        var u = getCx(false);\n        if(u) window.open(u, '_blank');\n        toast(ok ? 'Teks disalin. Tempel (Ctrl+V) di chat 3CX.' : 'Gagal menyalin teks otomatis');\n      });\n    } else {\n      copyText(text).then(function(ok){ toast(ok ? 'Teks disalin ke clipboard' : 'Gagal menyalin teks'); });\n    }\n  }\n  function sendExcel(){\n    if(!tasks.length){ toast('Belum ada tugas untuk dikirim'); return; }\n    $('sendDlg').showModal();\n  }\n  $('sendDlg').addEventListener('click', function(e){\n    var b = e.target.closest('button[data-to]');\n    if(!b) return;\n    $('sendDlg').close(); sendTo(b.dataset.to);\n  });\n  $('sendClose').onclick = function(){ $('sendDlg').close(); };\n  $('cx3Set').onclick = function(){ getCx(true); };\n\n  async function openExcel(){\n    if(dirty && !confirm('Ada perubahan yang belum disimpan ke Excel. Muat file dan timpa daftar saat ini?')) return;\n    if(hasFSA){\n      try{\n        var hs = await window.showOpenFilePicker({\n          types:[{description:'Excel', accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}]\n        });\n        var file = await hs[0].getFile();\n        tasks = parseWorkbook(await file.arrayBuffer());\n        handle = hs[0]; setFileInfo(); commit(false);\n        toast(tasks.length + ' tugas dimuat dari ' + file.name);\n      }catch(e){ if(!e || e.name !== 'AbortError') toast('Gagal membuka file'); }\n    } else { $('fileInput').click(); }\n  }\n  $('fileInput').addEventListener('change', function(e){\n    var f = e.target.files[0]; if(!f) return;\n    var r = new FileReader();\n    r.onload = function(){\n      try{ tasks = parseWorkbook(r.result); commit(false); toast(tasks.length + ' tugas dimuat'); }\n      catch(err){ toast('File Excel tidak bisa dibaca'); }\n    };\n    r.readAsArrayBuffer(f); e.target.value = '';\n  });\n\n  /* ---------- state ---------- */\n  var saving = false, pending = false;\n  function flushToFile(){\n    if(!handle) return;\n    if(saving){ pending = true; return; }\n    saving = true;\n    writeToHandle().then(function(){ if(!pending) setDirty(false); },\n                         function(){ toast('Gagal menyimpan otomatis ke file'); })\n      .then(function(){ saving = false; if(pending){ pending = false; flushToFile(); } });\n  }\n  function commit(fromFile){\n    var loaded = (fromFile === false);\n    setDirty(!loaded); render();\n    if(!loaded) flushToFile();\n  }\n\n  /* ---------- tampilan ---------- */\n  function render(){\n    var q = $('q').value.trim().toLowerCase();\n    var shown = tasks.filter(function(t){\n      if(filter === 'active' && t.done) return false;\n      if(filter === 'done' && !t.done) return false;\n      return !q || t.title.toLowerCase().indexOf(q) >= 0;\n    });\n    var ul = $('list'); ul.innerHTML = '';\n    if(!shown.length){\n      var e = document.createElement('li');\n      e.innerHTML = '<div class=\"empty\" style=\"width:100%\"><\/div>';\n      e.firstChild.textContent = tasks.length ? 'Tidak ada tugas yang cocok.' : 'Belum ada tugas. Tulis tugas pertama Anda di atas.';\n      ul.appendChild(e);\n    }\n    shown.forEach(function(t){\n      var li = document.createElement('li'); if(t.done) li.className = 'done';\n      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = t.done;\n      cb.setAttribute('aria-label','Tandai selesai');\n      cb.onchange = function(){ t.done = cb.checked; commit(); };\n      var body = document.createElement('div'); body.className = 'body';\n      var title = document.createElement('div'); title.className = 'title'; title.textContent = t.title;\n      var meta = document.createElement('div'); meta.className = 'meta';\n      var p = document.createElement('span'); p.className = 'pri ' + t.pri; p.textContent = 'Prioritas ' + t.pri.toLowerCase();\n      meta.appendChild(p);\n      if(t.due){\n        var d = document.createElement('span'); d.textContent = 'Tenggat ' + t.due;\n        if(!t.done && isoOf(t.due) < today()){ d.className = 'late'; d.textContent += ' (terlambat)'; }\n        meta.appendChild(d);\n      }\n      body.appendChild(title);\n      if(t.remarks){ var rm = document.createElement('div'); rm.className = 'remarks'; rm.textContent = t.remarks; body.appendChild(rm); }\n      body.appendChild(meta);\n      var act = document.createElement('div'); act.className = 'act';\n      var ed = document.createElement('button'); ed.textContent = 'Ubah';\n      ed.onclick = function(){ openEdit(t); };\n      var del = document.createElement('button'); del.className = 'del'; del.textContent = 'Hapus';\n      del.onclick = function(){ tasks = tasks.filter(function(x){ return x.id !== t.id; }); commit(); };\n      act.appendChild(ed); act.appendChild(del);\n      li.appendChild(cb); li.appendChild(body); li.appendChild(act);\n      ul.appendChild(li);\n    });\n    var left = tasks.filter(function(t){ return !t.done; }).length;\n    $('count').textContent = left + ' tugas aktif dari ' + tasks.length;\n  }\n\n  /* ---------- ubah tugas ---------- */\n  var editing = null;\n  function openEdit(t){\n    editing = t;\n    $('eTitle').value = t.title; $('eRemarks').value = t.remarks || '';\n    $('ePri').value = t.pri; $('eDue').value = t.due || '';\n    $('editDlg').showModal();\n  }\n  $('eSave').onclick = function(){\n    var title = $('eTitle').value.trim(), due = $('eDue').value.trim();\n    if(!title){ toast('Tugas tidak boleh kosong'); return; }\n    if(!validDate(due)){ toast('Tenggat harus berformat dd/mm/yyyy'); return; }\n    editing.title = title; editing.remarks = $('eRemarks').value.trim();\n    editing.pri = $('ePri').value; editing.due = due;\n    $('editDlg').close(); commit();\n  };\n  $('eCancel').onclick = function(){ $('editDlg').close(); };\n  maskDate($('fDue')); maskDate($('eDue'));\n  function setupPicker(textId, pickId, btnId){\n    var tx = $(textId), pk = $(pickId);\n    $(btnId).addEventListener('click', function(){\n      pk.value = (tx.value && validDate(tx.value)) ? isoOf(tx.value) : '';\n      try{ pk.showPicker(); }catch(e){ try{ pk.focus(); pk.click(); }catch(e2){} }\n    });\n    pk.addEventListener('change', function(){ if(pk.value) tx.value = fmtDate(pk.value); });\n  }\n  setupPicker('fDue','fPick','fCal'); setupPicker('eDue','ePick','eCal');\n\n  /* ---------- event ---------- */\n  $('addForm').addEventListener('submit', function(e){\n    e.preventDefault();\n    var title = $('fTitle').value.trim(); if(!title) return;\n    var due = $('fDue').value.trim();\n    if(!validDate(due)){ toast('Tenggat harus berformat dd/mm/yyyy, contoh 24/11/2026'); $('fDue').focus(); return; }\n    tasks.unshift({id:uid(), title:title, remarks:$('fRemarks').value.trim(), pri:$('fPri').value,\n      due:due, done:false, created:fmtDate(today())});\n    $('fTitle').value = ''; $('fRemarks').value = ''; $('fDue').value = ''; $('fTitle').focus();\n    commit();\n  });\n  $('tabs').addEventListener('click', function(e){\n    var b = e.target.closest('button'); if(!b) return;\n    filter = b.dataset.f;\n    [].forEach.call($('tabs').children, function(x){ x.setAttribute('aria-pressed', x === b); });\n    render();\n  });\n  $('q').addEventListener('input', render);\n  $('btnOpen').onclick = openExcel;\n  $('btnSave').onclick = saveExcel;\n  $('btnSend').onclick = sendExcel;\n  $('btnClear').onclick = function(){\n    var n = tasks.filter(function(t){ return t.done; }).length;\n    if(!n){ toast('Belum ada tugas selesai'); return; }\n    if(confirm('Hapus ' + n + ' tugas yang sudah selesai?')){\n      tasks = tasks.filter(function(t){ return !t.done; }); commit();\n    }\n  };\n\n  restore(); setFileInfo(); render(); updateDirtyUI();\n  if(dirty && tasks.length) toast('Cadangan otomatis dipulihkan. Simpan ke Excel agar aman.');\n})();\n<\/script>\n<\/body>\n<\/html>\n";
+const CATS=["Support","Enhancement","Bug Fixing","Configuration"];
+const SUBS=["Purchasing","Inventory Management","Invoice Verification/MIRO","Master Data","MRP"];
+const STATS=["Open", "Under Analysis", "In Progress", "Pending User Confirmation", "Solution Provided", "Drafting FSD", "FSD Submitted", "Waiting for ABAP", "In Development (ABAP)", "Testing in Client 120", "Testing in Client 300/310", "Submitted to Prod", "Completed", "On Hold", "Cancelled"];
+const PRIOS=["Low","Medium","High","Critical"];
+const CAT_UI={"Support":["buoy","bg-sky-500/15 text-sky-700 dark:text-sky-300"],"Enhancement":["wrench","bg-violet-500/15 text-violet-700 dark:text-violet-300"],"Bug Fixing":["bug","bg-rose-500/15 text-rose-700 dark:text-rose-300"],"Configuration":["sliders","bg-teal-500/15 text-teal-700 dark:text-teal-300"]};
+const ST_UI={"Open": ["circle", "bg-slate-500/15 text-slate-700 dark:text-slate-300"], "Under Analysis": ["search", "bg-sky-500/15 text-sky-700 dark:text-sky-300"], "In Progress": ["wrench", "bg-teal-500/15 text-teal-700 dark:text-teal-300"], "Pending User Confirmation": ["user", "bg-yellow-500/20 text-yellow-700 dark:text-yellow-300"], "Solution Provided": ["bulb", "bg-green-500/15 text-green-700 dark:text-green-300"], "Drafting FSD": ["file", "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"], "FSD Submitted": ["send", "bg-violet-500/15 text-violet-700 dark:text-violet-300"], "Waiting for ABAP": ["loader", "bg-orange-500/20 text-orange-700 dark:text-orange-300"], "In Development (ABAP)": ["code", "bg-blue-500/15 text-blue-700 dark:text-blue-300"], "Testing in Client 120": ["flask", "bg-amber-500/20 text-amber-700 dark:text-amber-300"], "Testing in Client 300/310": ["flask", "bg-lime-500/20 text-lime-700 dark:text-lime-300"], "Submitted to Prod": ["send", "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300"], "Completed": ["check", "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"], "On Hold": ["pause", "bg-stone-500/20 text-stone-700 dark:text-stone-300"], "Cancelled": ["xcircle", "bg-rose-500/15 text-rose-700 dark:text-rose-300"]};
+const PR_UI={"Low":"bg-slate-500/15 text-slate-700 dark:text-slate-300","Medium":"bg-yellow-500/20 text-yellow-700 dark:text-yellow-300","High":"bg-orange-500/20 text-orange-700 dark:text-orange-300","Critical":"bg-red-600 text-white"};
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const TODAY=todayStr();
+const DONE="Completed";
+const TERMINAL=[DONE,"Cancelled"];
+const SYS_AUTO={"In Development (ABAP)":"DEV","Testing in Client 120":"DEV","Testing in Client 300/310":"QAS","Submitted to Prod":"PRD","Completed":"PRD"};
+const MIG={"Testing/UAT":"Testing in Client 300/310","Done/Transported":"Completed"};
+const migT=ts=>ts.map(t=>MIG[t.status]?{...t,status:MIG[t.status]}:t);
+const backfillLog=t=>{const lg=[{s:'Open',d:t.date||'',i:1}];if(t.status!=='Open')lg.push({s:t.status,d:TERMINAL.includes(t.status)?(t.closed||''):''});return lg};
+const logStr=t=>((t.log&&t.log.length)?t.log:backfillLog(t)).map(e=>e.s+' @ '+fmt(e.d)).join('; ');
+const parseLog=str=>String(str||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const k=x.lastIndexOf('@');return k<0?null:{s:x.slice(0,k).trim(),d:toIso(x.slice(k+1).trim())}}).filter(e=>e&&(STATS.includes(e.s)||MIG[e.s])).map((e,i)=>({s:STATS.includes(e.s)?e.s:MIG[e.s],d:e.d,...(i===0?{i:1}:{})}));
+const spansOf=lg=>lg.map((e,i)=>{const nx=lg[i+1];if(nx)return{days:(e.d&&nx.d)?dur(e.d,nx.d):null,running:false};if(TERMINAL.includes(e.s))return{days:null,running:false,end:true};return{days:e.d?dur(e.d,todayStr()):null,running:true}});
+const PROG_G=[
+ {k:'Selesai',s:[DONE],c:'#10b981'},
+ {k:'Menunggu User',s:['Pending User Confirmation','Solution Provided'],c:'#14b8a6'},
+ {k:'Testing & Prod',s:['Testing in Client 120','Testing in Client 300/310','Submitted to Prod'],c:'#f59e0b'},
+ {k:'Dikerjakan',s:['Under Analysis','In Progress','Drafting FSD','FSD Submitted','Waiting for ABAP','In Development (ABAP)'],c:'#3b82f6'},
+ {k:'On Hold',s:['On Hold'],c:'#8b5cf6'},
+ {k:'Open',s:['Open'],c:'#94a3b8'}];
+const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)};
+const dur=(a,b)=>{if(!a||!b)return 0;let s=pd(a);const e=pd(b);let n=0;while(s<e){s+=864e5;const w=new Date(s).getUTCDay();if(w!==0&&w!==6)n++}return n};
+const applyStatus=(t,p)=>{
+  const n={...t,...p};
+  let lg=(t.log&&t.log.length)?t.log.slice():backfillLog(t);
+  if(p.status!==undefined&&p.status!==t.status){
+    n.closed=TERMINAL.includes(p.status)?(n.closed||todayStr()):"";
+    if(p.sys===undefined&&SYS_AUTO[p.status])n.sys=SYS_AUTO[p.status];
+    lg.push({s:p.status,d:todayStr()});
+  }
+  if(p.date!==undefined&&p.date!==t.date)lg=lg.map(e=>e.i?{...e,d:p.date}:e);
+  if(p.closed!==undefined&&p.closed!==t.closed&&p.closed&&TERMINAL.includes(n.status)){for(let k=lg.length-1;k>=0;k--){if(lg[k].s===n.status){lg[k]={...lg[k],d:p.closed};break}}}
+  n.log=lg;return n};
+const TR_STATUS=['Testing in Client 120','Testing in Client 300/310','Submitted to Prod',DONE];
+const TR_RE=/^[A-Z0-9]{3}K\d{6}$/;
+const parseTR=s=>String(s||'').toUpperCase().split(/[\s,;]+/).filter(Boolean);
+const needsTR=(t,st)=>TR_STATUS.includes(st)&&t.cat!=='Support'&&!t.noTR&&parseTR(t.tr).length===0;
+const SYS_UI={'':'bg-slate-500/10 tx2','DEV':'bg-sky-500/15 text-sky-700 dark:text-sky-300','QAS':'bg-amber-500/20 text-amber-700 dark:text-amber-300','PRD':'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'};
+const imgSrc=m=>m.id?'/_blob/'+m.id:m.url;
+async function uploadPng(file){
+  if(file.type!=='image/png')throw new Error('hanya file PNG');
+  if(file.size>5*1024*1024)throw new Error('maksimal 5 MB');
+  const name=file.name||'screenshot.png';
+  try{const a=window.claude&&await window.claude.use('assets');if(a){const r=await a.upload(file);return{id:r.id,name}}}catch(e){}
+  if(file.size>600*1024)throw new Error('maksimal 600 KB (penyimpanan gambar server tidak tersedia)');
+  const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(file)});
+  return{url,name};
+}
+const pageList=(c,n)=>{if(n<=7)return Array.from({length:n},(_,i)=>i+1);const s=new Set([1,2,n-1,n,c-1,c,c+1]);const a=[...s].filter(x=>x>=1&&x<=n).sort((x,y)=>x-y);const o=[];a.forEach((x,i)=>{if(i&&x-a[i-1]>1)o.push('…');o.push(x)});return o};
+const fmt=s=>{if(!s)return'';const[y,m,d]=String(s).split('-');return d+'/'+m+'/'+y};
+const parseD=t=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const x=new Date(Date.UTC(y,mo-1,d));if(y<2000||x.getUTCFullYear()!==y||x.getUTCMonth()!==mo-1||x.getUTCDate()!==d)return null;return m[3]+'-'+m[2]+'-'+m[1]};
+function DateInput({value,onChange,className,style,label,wrapCls,abs,optional,ph}){
+  const [txt,setTxt]=useState(fmt(value));
+  const [bad,setBad]=useState(false);
+  useEffect(()=>{setTxt(fmt(value));setBad(false)},[value]);
+  const mask=v=>{const g=v.replace(/\D/g,'').slice(0,8);let o=g.slice(0,2);if(g.length>2)o+='/'+g.slice(2,4);if(g.length>4)o+='/'+g.slice(4);return o};
+  const handle=e=>{const raw=e.target.value;const v=raw.length<txt.length?raw:mask(raw);setTxt(v);const p=parseD(v);if(p){setBad(false);if(p!==value)onChange(p)}else if(optional&&v===''){setBad(false);if(value)onChange('')}else setBad(v.length>=10)};
+  const commit=()=>{if(!parseD(txt)&&!(optional&&txt==='')){setTxt(fmt(value));setBad(false)}};
+  return html`<span className=${'relative items-center '+(wrapCls||'inline-flex')}><input value=${txt} onChange=${handle} onBlur=${commit} placeholder=${ph||"dd/mm/yyyy"} inputMode="numeric" maxLength=${10} aria-label=${label} className=${className} style=${{...style,...(bad?{outline:'2px solid #dc2626'}:{})}}/><span className=${'dpk'+(abs?' abs':'')}><input type="date" tabIndex="-1" aria-label=${label+' kalender'} value=${value||''} onChange=${e=>e.target.value&&onChange(e.target.value)}/><${Icon} n="calendar" s=${14}/></span></span>`;
+}
+
+const SEED=[
+{id:"MM-001",date:"2026-11-16",title:"PR tidak muncul di ME28 – release strategy error",desc:"User Purchasing melaporkan PR dengan nilai di atas 50 juta tidak muncul di ME28 dan tidak bisa direlease. Pesan: Release strategy not found.",cat:"Support",sub:"Purchasing",tcode:"ME54N / ME28",prio:"High",status:"In Progress",tr:"",notes:"Dugaan: klasifikasi release strategy (CL24N) belum memuat nilai karakteristik CEBAN-GSWRT untuk range baru. Cek SPRO > MM > Purchasing > Purchase Requisition > Release Procedure."},
+{id:"MM-002",date:"2026-11-18",title:"Validasi harga PO di ME21N melebihi toleransi info record",desc:"Bisnis meminta PO tidak bisa disimpan bila harga net lebih dari 10% di atas harga info record terakhir, kecuali ada approval khusus.",cat:"Enhancement",sub:"Purchasing",tcode:"ME21N",prio:"Medium",status:"Testing/UAT",tr:"S4HK900123",notes:"Implementasi BAdI ME_PROCESS_PO_CUST (method CHECK) dengan message class ZMM nomor 010. Tabel toleransi di ZMM_PRICE_TOL. UAT dengan user Purchasing minggu ini."},
+{id:"MM-003",date:"2026-11-19",title:"Selisih GR/IR akun 2100100 – MIRO tertahan",desc:"Saldo GR/IR tidak nol untuk beberapa PO yang sudah GR dan invoice. Auditor meminta rekonsiliasi sebelum closing bulan.",cat:"Support",sub:"Invoice Verification/MIRO",tcode:"MIRO / MR11 / MB5S",prio:"High",status:"Open",tr:"",notes:""},
+{id:"MM-004",date:"2026-11-20",title:"Dump ABAP saat posting GR dengan batch split di MIGO",desc:"Posting GR movement type 101 dengan split batch menghasilkan short dump SAPLMIGO. Ditemukan saat analisa tiket support gudang.",cat:"Bug Fixing",sub:"Inventory Management",tcode:"MIGO",prio:"Critical",status:"In Progress",tr:"S4HK900231",notes:"Root cause sementara: custom enhancement ZXMBCU02 tidak menangani tabel batch kosong. Perbaikan: tambahkan pengecekan IS NOT INITIAL. Perlu regression test GR tanpa batch."},
+{id:"MM-005",date:"2026-11-10",title:"Field wajib MRP Type dan Lot Size di MM01 untuk ROH dan FERT",desc:"Master data sering tidak lengkap sehingga MRP tidak menghasilkan planned order. Perlu dibuat field mandatory.",cat:"Enhancement",sub:"Master Data",tcode:"MM01 / OMSR",prio:"Low",status:"Done/Transported",closed:"2026-11-14",tr:"S4HK900188",notes:"Konfigurasi field selection group di OMSR (MRP 1 view) menjadi Required Entry untuk MTART ROH dan FERT. Sudah ditransport ke PRD tanggal 2026-11-14."}
+];
+
+SEED.forEach(t=>{if(MIG[t.status])t.status=MIG[t.status]});
+SEED.forEach(t=>{t.log=backfillLog(t)});
+const KEY="sapmm_tracker_v2";
+const hasFSA='showSaveFilePicker' in window;
+const XLSX_TYPES=[{description:'Excel',accept:{'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':['.xlsx']}}];
+const hhmm=ts=>[new Date(ts).getHours(),new Date(ts).getMinutes(),new Date(ts).getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+const loadInit0=()=>{
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.tickets))return{tickets:o.tickets,dirty:!!o.dirty,ts:o.ts||0,msg:(o.dirty&&o.tickets.length)?'Data dipulihkan dari cadangan otomatis browser (belum disimpan ke Excel)':''}}
+    const old=localStorage.getItem('sapmm_tracker_v1');
+    if(old){const a=JSON.parse(old);if(Array.isArray(a))return{tickets:a,dirty:a.length>0,ts:0,msg:''}}
+  }catch(e){}
+  return{tickets:SEED,dirty:false,ts:0,msg:''};
+};
+const loadInit=()=>{const r=loadInit0();const m1=migT(r.tickets);const c1=m1.some((t,i)=>t!==r.tickets[i]);const m=m1.map(t=>(t.log&&t.log.length)?t:{...t,log:backfillLog(t)});const c2=m.some((t,i)=>t!==m1[i]);return{...r,tickets:m,dirty:r.dirty||c1||c2,msg:c1?'Status tiket lama dikonversi ke daftar status baru. Simpan ke Excel untuk menyimpan perubahan ini.':(c2?'Riwayat status dibuat otomatis untuk tiket lama. Buka menu Log Transaksi untuk melengkapi tanggal tiap tahap, lalu simpan ke Excel.':r.msg)}};
+const XH=['ID','Tanggal','Due Date','Judul','Deskripsi','Kategori','Sub-Modul','T-Code','Prioritas','Status','Sistem','TR','Tanpa TR','Tanggal Close','Lama (hari kerja)','Root Cause & Solusi','Lampiran','Riwayat Status'];
+const toIso=v=>{v=String(v||'').trim();let m;if((m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v)))return m[1]+'-'+m[2]+'-'+m[3];if((m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(v)))return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');return''};
+const buildWb=ts=>{
+  const rows=ts.map(t=>({'ID':t.id,'Tanggal':fmt(t.date),'Due Date':fmt(t.due),'Judul':t.title,'Deskripsi':t.desc||'','Kategori':t.cat,'Sub-Modul':t.sub,'T-Code':t.tcode||'','Prioritas':t.prio,'Status':t.status,'Sistem':t.sys||'','TR':t.tr||'','Tanpa TR':t.noTR?'Ya':'','Tanggal Close':fmt(t.closed),'Lama (hari kerja)':t.closed?dur(t.date,t.closed):'','Root Cause & Solusi':t.notes||'','Lampiran':JSON.stringify((t.images||[]).filter(m=>m.id)),'Riwayat Status':logStr(t)}));
+  const ws=XLSX.utils.json_to_sheet(rows,{header:XH});
+  ws['!cols']=[8,11,11,44,44,13,24,16,10,16,8,24,9,13,10,60,20,60].map(w=>({wch:w}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Tiket');return wb;
+};
+const rowToTicket=(r,used)=>{
+  let id=String(r['ID']||'').trim();
+  if(!id||used.has(id)){let n=1;do{id='MM-'+String(n++).padStart(3,'0')}while(used.has(id))}
+  used.add(id);
+  const st0=String(r['Status']||'').trim();const st=STATS.includes(st0)?st0:(MIG[st0]||'Open');
+  let imgs=[];try{const j=JSON.parse(r['Lampiran']||'[]');if(Array.isArray(j))imgs=j.filter(m=>m&&m.id)}catch(e){}
+  const t={id,date:toIso(r['Tanggal'])||todayStr(),due:toIso(r['Due Date'])||'',title:String(r['Judul']).trim(),desc:String(r['Deskripsi']||''),cat:CATS.includes(r['Kategori'])?r['Kategori']:'Support',sub:SUBS.includes(r['Sub-Modul'])?r['Sub-Modul']:SUBS[0],tcode:String(r['T-Code']||''),prio:PRIOS.includes(r['Prioritas'])?r['Prioritas']:'Medium',status:st,sys:['DEV','QAS','PRD'].includes(r['Sistem'])?r['Sistem']:'',tr:parseTR(r['TR']).join(', '),noTR:String(r['Tanpa TR']).toLowerCase()==='ya',closed:TERMINAL.includes(st)?(toIso(r['Tanggal Close'])||''):'',notes:String(r['Root Cause & Solusi']||''),images:imgs};
+  const lg=parseLog(r['Riwayat Status']);t.log=lg.length?lg:backfillLog(t);return t;
+};
+
+const Badge=({c,icon,children})=>html`<span className=${"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap "+c}>${icon&&html`<${Icon} n=${icon} s=${12}/>`}${children}</span>`;
+const Field=({label,hint,children})=>html`<label className="block"><span className="block text-xs font-semibold mb-1">${label}${hint&&html` <span className="tx2 font-normal">${hint}</span>`}</span>${children}</label>`;
+
+function Modal({title,onClose,wide,z,children}){
+  return html`<div className="fixed inset-0 flex items-start justify-center overflow-y-auto p-3 sm:p-8" style=${{background:"rgba(0,0,0,.5)",zIndex:z||50}} onMouseDown=${e=>{if(e.target===e.currentTarget)onClose()}}>
+    <div className=${"bg-s bd rounded-xl shadow-2xl w-full "+(wide?"max-w-3xl":"max-w-2xl")}>
+      <div className="flex items-center justify-between px-5 py-3 bdb"><h2 className="font-semibold">${title}</h2>
+      <button className="p-1 rounded hover:bg-s2" onClick=${onClose} aria-label="Tutup"><${Icon} n="x" s=${18}/></button></div>
+      <div className="p-5">${children}</div>
+    </div></div>`;
+}
+
+function Form({init,onSave,onClose,onView}){
+  const [f,setF]=useState(init);
+  const [err,setErr]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [msg,setMsg]=useState('');
+  const imgs=f.images||[];
+  const reqTR=needsTR(f,f.status);
+  const [trBad,setTrBad]=useState(false);
+  const addImgs=async files=>{const fs=[...files];if(!fs.length)return;setBusy(true);setMsg('');const out=[];for(const x of fs){try{out.push(await uploadPng(x))}catch(e){setMsg(x.name+': '+(e.message||'gagal'))}}if(out.length)setF(p=>({...p,images:[...(p.images||[]),...out]}));setBusy(false)};
+  const set=k=>e=>{const v=e.target.value;setF(k==="status"?{...f,status:v,closed:TERMINAL.includes(v)?(f.closed||todayStr()):"",sys:SYS_AUTO[v]||f.sys}:{...f,[k]:v})};
+  const sel=(k,opts)=>html`<select className="inp" value=${f[k]} onChange=${set(k)}>${opts.map(o=>html`<option key=${o} value=${o}>${o}</option>`)}</select>`;
+  const submit=()=>{if(!f.title.trim()){setErr("Judul issue wajib diisi.");return}
+    const l=parseTR(f.tr),bad=l.filter(x=>!TR_RE.test(x));
+    if(bad.length){setTrBad(true);setErr("Format TR tidak valid: "+bad.join(", ")+" (contoh: BGDK911066).");return}
+    if(needsTR(f,f.status)){setTrBad(true);setErr("Status "+f.status+" mewajibkan nomor TR. Isi nomor TR atau centang “Tidak perlu TR”.");return}onSave({...f,date:f.date||todayStr(),title:f.title.trim(),tr:parseTR(f.tr).join(", "),noTR:!!f.noTR&&parseTR(f.tr).length===0,tcode:f.tcode.trim().toUpperCase()})};
+  return html`<${Modal} title=${init.id?"Edit "+init.id:"Request Baru"} onClose=${onClose}>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" onPaste=${e=>{const fs=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(x=>x.type==='image/png');if(fs.length){e.preventDefault();addImgs(fs)}}}>
+      <div className="sm:col-span-2"><${Field} label="Judul Issue *"><input className="inp" value=${f.title} onChange=${set("title")} placeholder="Contoh: Error release strategy PR"/><//></div>
+      <div className="sm:col-span-2"><${Field} label="Deskripsi"><textarea className="inp" rows="3" value=${f.desc} onChange=${set("desc")} placeholder="Gejala, pelapor, langkah reproduksi"/><//></div>
+      <${Field} label="Kategori">${sel("cat",CATS)}<//>
+      <${Field} label="Area Sub-Modul MM">${sel("sub",SUBS)}<//>
+      <${Field} label="T-Code / Program" hint="(pisahkan dengan /)"><input className="inp mono" value=${f.tcode} onChange=${set("tcode")} placeholder="ME21N / MIGO / MIRO"/><//>
+      <${Field} label="Prioritas">${sel("prio",PRIOS)}<//>
+      <${Field} label="Tanggal Issue (raise)"><${DateInput} label="Tanggal issue" abs=${true} wrapCls="flex w-full" className="inp" style=${{paddingRight:32}} value=${f.date||todayStr()} onChange=${v=>setF({...f,date:v})}/><//>
+      <${Field} label="Due Date" hint="(opsional)"><${DateInput} optional=${true} label="Due date" abs=${true} wrapCls="flex w-full" className="inp" style=${{paddingRight:32}} value=${f.due||""} onChange=${v=>setF({...f,due:v})}/><//>
+      <${Field} label="Status">${sel("status",STATS)}<//>
+      <${Field} label="Posisi Landscape"><select className="inp" value=${f.sys||""} onChange=${set("sys")}>${["","DEV","QAS","PRD"].map(s=>html`<option key=${s} value=${s}>${s||"— belum ditentukan"}</option>`)}</select><//>
+      <div><${Field} label=${"Nomor TR"+(reqTR?" *":"")} hint=${reqTR?"(wajib untuk status ini)":"(pisahkan dengan koma)"}><input className="inp mono" style=${trBad?{outline:"2px solid #dc2626"}:{}} value=${f.tr} onChange=${e=>{setF({...f,tr:e.target.value});setTrBad(false);setErr("")}} placeholder="BGDK911066"/><//>
+        <label className="flex items-center gap-2 text-xs tx2 mt-1.5"><input type="checkbox" checked=${!!f.noTR} onChange=${e=>{setF({...f,noTR:e.target.checked});setTrBad(false);setErr("")}}/>Tidak perlu TR (tanpa transport)</label></div>
+      ${TERMINAL.includes(f.status)&&html`<${Field} label="Tanggal Close"><${DateInput} label="Tanggal close" abs=${true} wrapCls="flex w-full" className="inp" style=${{paddingRight:32}} value=${f.closed||""} onChange=${v=>setF({...f,closed:v})}/><//>
+      <${Field} label="Lama Penyelesaian (hari kerja)"><div className="inp bg-s2 font-semibold">${f.closed?dur(f.date,f.closed)+" hari kerja":"—"}</div><//>`}
+      <div className="sm:col-span-2"><${Field} label="Root Cause & Solusi / Catatan Konfigurasi"><textarea className="inp" rows="5" value=${f.notes} onChange=${set("notes")} placeholder="Root cause, langkah SPRO, nama BAdI/enhancement, hasil test"/><//></div>
+      <div className="sm:col-span-2">
+        <div className="text-xs font-semibold mb-1">Lampiran Screenshot <span className="tx2 font-normal">(PNG · pilih file, drag & drop, atau tempel dengan Ctrl+V)</span></div>
+        <div onDragOver=${e=>e.preventDefault()} onDrop=${e=>{e.preventDefault();addImgs(e.dataTransfer.files)}} className="rounded-lg p-3 text-center text-sm tx2" style=${{border:'1.5px dashed var(--bd)'}}>
+          <label className="inline-flex items-center gap-1.5 cursor-pointer px-3 py-1.5 rounded-lg bd bg-s hover:bg-s2" style=${{color:'var(--tx)'}}><${Icon} n="image"/>${busy?'Mengunggah…':'Pilih file PNG'}<input type="file" accept="image/png" multiple className="hidden" onChange=${e=>{addImgs(e.target.files);e.target.value=''}}/></label>
+          ${msg&&html`<p className="text-xs text-red-600 mt-2">${msg}</p>`}
+        </div>
+        ${imgs.length>0&&html`<div className="flex flex-wrap gap-2 mt-2">${imgs.map((m,i)=>html`<div key=${i} className="relative"><button type="button" onClick=${()=>onView(m)} title="Perbesar"><img src=${imgSrc(m)} alt=${m.name} className="object-cover rounded-lg bd" style=${{height:80,width:112}}/></button><button type="button" aria-label="Hapus gambar" onClick=${()=>setF(p=>({...p,images:(p.images||[]).filter((_,j)=>j!==i)}))} className="absolute rounded-full p-0.5" style=${{top:-6,right:-6,background:'#dc2626',color:'#fff'}}><${Icon} n="x" s=${12}/></button></div>`)}</div>`}
+      </div>
+    </div>
+    ${err&&html`<p className="text-sm text-red-600 mt-3">${err}</p>`}
+    <div className="flex justify-end gap-2 mt-5">
+      <button className="px-4 py-2 rounded-lg bd text-sm hover:bg-s2" onClick=${onClose}>Batal</button>
+      <button className="px-4 py-2 rounded-lg ac text-sm font-medium" onClick=${submit}>Simpan</button>
+    </div><//>`;
+}
+
+function TrPrompt({t,status,onOk,onCancel}){
+  const [v,setV]=useState(t.tr||'');
+  const [no,setNo]=useState(false);
+  const [err,setErr]=useState('');
+  const go=()=>{const l=parseTR(v),bad=l.filter(x=>!TR_RE.test(x));
+    if(bad.length){setErr('Format TR tidak valid: '+bad.join(', ')+' (contoh: BGDK911066).');return}
+    if(!l.length&&!no){setErr('Isi nomor TR atau centang “Tidak perlu TR”.');return}
+    onOk({tr:l.join(', '),noTR:no&&!l.length})};
+  return html`<${Modal} title=${'Nomor TR diperlukan · '+t.id} onClose=${onCancel}>
+    <p className="text-sm tx2 mb-3">Tiket akan diubah ke <b style=${{color:'var(--tx)'}}>${status}</b>. Catat nomor Transport Request agar ada jejak transport.</p>
+    <input autoFocus className="inp mono" style=${err?{outline:'2px solid #dc2626'}:{}} value=${v} onChange=${e=>{setV(e.target.value);setErr('')}} placeholder="BGDK911066 (boleh lebih dari satu, pisahkan koma)"/>
+    <label className="flex items-center gap-2 text-sm mt-3"><input type="checkbox" checked=${no} onChange=${e=>{setNo(e.target.checked);setErr('')}}/>Tidak perlu TR (tanpa transport)</label>
+    ${err&&html`<p className="text-sm text-red-600 mt-3">${err}</p>`}
+    <div className="flex justify-end gap-2 mt-5"><button className="px-4 py-2 rounded-lg bd text-sm hover:bg-s2" onClick=${onCancel}>Batal</button><button className="px-4 py-2 rounded-lg ac text-sm font-medium" onClick=${go}>Simpan & ubah status</button></div><//>`;
+}
+const csvOf=rows=>{
+  const h=["ID","Tanggal","Due Date","Judul","Deskripsi","Kategori","Sub-Modul","T-Code","Prioritas","Status","Sistem","TR","Tanggal Close","Lama Penyelesaian (hari kerja)","Root Cause & Solusi","Riwayat Status"];
+  const e=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  return "\ufeff"+[h,...rows.map(t=>[t.id,fmt(t.date),fmt(t.due),t.title,t.desc,t.cat,t.sub,t.tcode,t.prio,t.status,t.sys||"",t.tr,fmt(t.closed),t.closed?dur(t.date,t.closed):"",t.notes,logStr(t)])].map(r=>r.map(e).join(",")).join("\r\n");
+};
+
+function AddStage({t,onSave,onClose}){
+  const [s,setS]=useState(STATS[1]);
+  const [d,setD]=useState(todayStr());
+  return html`<${Modal} z=${80} title=${'Tambah tahap \u00b7 '+t.id} onClose=${onClose}>
+    <p className="text-sm tx2 mb-3">Tambahkan tahap yang terlewat sebelum status saat ini (<b style=${{color:'var(--tx)'}}>${t.status}</b>), misalnya untuk melengkapi riwayat tiket lama.</p>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <${Field} label="Status"><select className="inp" value=${s} onChange=${e=>setS(e.target.value)}>${STATS.map(x=>html`<option key=${x}>${x}</option>`)}</select><//>
+      <${Field} label="Tanggal masuk status"><${DateInput} label="Tanggal masuk status" abs=${true} wrapCls="flex w-full" className="inp" style=${{paddingRight:32}} value=${d} onChange=${setD}/><//>
+    </div>
+    <div className="flex justify-end gap-2 mt-5"><button className="px-4 py-2 rounded-lg bd text-sm hover:bg-s2" onClick=${onClose}>Batal</button><button className="px-4 py-2 rounded-lg ac text-sm font-medium" onClick=${()=>onSave(s,d)}>Tambah</button></div><//>`;
+}
+function LogPanel({tickets,setTickets,onClose,notify}){
+  const [q,setQ]=useState('');
+  const [fc,setFc]=useState('');
+  const [fs,setFs]=useState('');
+  const [adding,setAdding]=useState(null);
+  const logOf=t=>(t.log&&t.log.length)?t.log:backfillLog(t);
+  const rows=useMemo(()=>{
+    const k=q.trim().toLowerCase();
+    return tickets.filter(t=>(!fc||t.cat===fc)&&(!fs||t.status===fs)&&(!k||(t.id+' '+t.title).toLowerCase().includes(k))).map(t=>{const lg=logOf(t);return{t,lg,sp:spansOf(lg)}});
+  },[tickets,q,fc,fs]);
+  const stats=useMemo(()=>{
+    const o={};
+    rows.forEach(({lg,sp})=>lg.forEach((e,i)=>{const x=sp[i];if(x.days!=null&&!x.running){const a=o[e.s]||(o[e.s]={n:0,sum:0,max:0});a.n++;a.sum+=x.days;if(x.days>a.max)a.max=x.days}}));
+    return o;
+  },[rows]);
+  const totalOf=({t,lg})=>{const last=lg[lg.length-1];if(!lg[0].d)return null;if(TERMINAL.includes(last.s))return last.d?dur(lg[0].d,last.d):null;return dur(lg[0].d,todayStr())};
+  const done=rows.filter(r=>r.t.status===DONE).map(totalOf).filter(x=>x!=null);
+  const avgDone=done.length?(done.reduce((a,b)=>a+b,0)/done.length).toFixed(1):null;
+  const unknown=rows.reduce((n,{lg})=>n+lg.filter(e=>!e.d).length,0);
+  const setLog=(id,fn)=>setTickets(ts=>ts.map(t=>t.id===id?fn(t,logOf(t)):t));
+  const setEntry=(id,i,d)=>setLog(id,(t,lg)=>{const nt={...t,log:lg.map((e,j)=>j===i?{...e,d}:e)};if(d){if(lg[i].i)nt.date=d;if(i===lg.length-1&&TERMINAL.includes(lg[i].s))nt.closed=d}return nt});
+  const delEntry=(id,i)=>setLog(id,(t,lg)=>({...t,log:lg.filter((_,j)=>j!==i)}));
+  const addEntry=(id,s,d)=>{setLog(id,(t,lg)=>{const head=lg.slice(0,-1),tail=lg[lg.length-1];let k=head.findIndex((e,j)=>j>0&&e.d&&d&&e.d>d);if(k<0)k=head.length;head.splice(k,0,{s,d});return{...t,log:[...head,tail]}});setAdding(null);notify('Tahap '+s+' ditambahkan ke '+id)};
+  const exportLog=async()=>{
+    const out=[['ID','Judul','Kategori','Urutan','Status','Tanggal Masuk Status','Lama di Status (hari kerja)','Masih Berjalan']];
+    rows.forEach(({t,lg,sp})=>lg.forEach((e,i)=>out.push([t.id,t.title,t.cat,i+1,e.s,fmt(e.d),sp[i].days==null?'':sp[i].days,sp[i].running?'Ya':''])));
+    const q2=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+    const data='\ufeff'+out.map(r=>r.map(q2).join(',')).join('\r\n');
+    const name='log-status-tiket-'+todayStr()+'.csv';
+    try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data});notify('Log diekspor ('+(out.length-1)+' baris)');return}}catch(e){if(e&&e.code==='declined')return}
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();notify('Log diekspor ('+(out.length-1)+' baris)')}catch(e){notify('Gagal mengekspor log')}
+  };
+  const stKeys=STATS.filter(s=>stats[s]);
+  return html`<div className="fixed inset-0 z-[75] flex flex-col" style=${{background:'var(--bg)',paddingTop:'env(safe-area-inset-top,0px)'}}>
+    <div className="flex items-center justify-between gap-2 px-4 py-2 bg-s bdb">
+      <div className="flex items-center gap-2 font-semibold"><${Icon} n="history" s=${18}/>Log Transaksi Status</div>
+      <button onClick=${onClose} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bd text-sm hover:bg-s2"><${Icon} n="x" s=${14}/>Kembali ke Tracker</button>
+    </div>
+    <div className="flex-1 overflow-y-auto"><div className="max-w-7xl mx-auto p-4 sm:p-6">
+      <div className="mb-4"><h2 className="text-lg font-bold">Riwayat Perubahan Status dan Lead Time</h2>
+        <p className="text-sm tx2">Hanya tanggal perubahan status yang dicatat. Lama per status dihitung dalam hari kerja (Senin–Jumat) sampai tanggal status berikutnya. Tanggal bisa dikoreksi langsung di kotak tanggal.</p></div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-4">
+        ${avgDone!=null&&html`<div className="bg-s bd rounded-xl p-2.5"><div className="text-xs tx2 font-medium">Rata-rata total tiket Completed</div><div className="text-xl font-bold mt-1">${avgDone} <span className="text-sm font-normal tx2">hari kerja</span></div><div className="text-xs tx2">dari ${done.length} tiket</div></div>`}
+        ${stKeys.map(s=>html`<div key=${s} className="bg-s bd rounded-xl p-2.5"><${Badge} c=${(ST_UI[s]||ST_UI.Open)[1]}>${s}<//><div className="text-xl font-bold mt-1">${(stats[s].sum/stats[s].n).toFixed(1)} <span className="text-sm font-normal tx2">hari kerja</span></div><div className="text-xs tx2">rata-rata · ${stats[s].n} tahap · maks ${stats[s].max}</div></div>`)}
+        ${stKeys.length===0&&avgDone==null&&html`<div className="col-span-full text-sm tx2">Belum ada data lead time. Isi tanggal tiap tahap pada tabel di bawah, atau ubah status tiket di tracker.</div>`}
+      </div>
+      <div className="bg-s bd rounded-xl p-3 mb-3 flex flex-wrap items-center gap-2">
+        <div className="relative flex-1" style=${{minWidth:200}}><span className="absolute left-2.5 top-2.5 tx2"><${Icon} n="search"/></span><input className="inp" style=${{paddingLeft:32}} placeholder="Cari ID atau judul tiket…" value=${q} onChange=${e=>setQ(e.target.value)}/></div>
+        <select className="inp" style=${{width:'auto'}} value=${fc} onChange=${e=>setFc(e.target.value)} aria-label="Filter kategori"><option value="">Semua kategori</option>${CATS.map(o=>html`<option key=${o}>${o}</option>`)}</select>
+        <select className="inp" style=${{width:'auto'}} value=${fs} onChange=${e=>setFs(e.target.value)} aria-label="Filter status saat ini"><option value="">Semua status saat ini</option>${STATS.map(o=>html`<option key=${o}>${o}</option>`)}</select>
+        <button onClick=${()=>{setQ('');setFc('');setFs('')}} className="px-3 py-2 rounded-lg bd text-sm hover:bg-s2">Reset</button>
+        <button onClick=${exportLog} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bd bg-s text-sm hover:bg-s2"><${Icon} n="download"/>Ekspor Log CSV</button>
+      </div>
+      ${unknown>0&&html`<div className="flex items-center gap-2 rounded-xl px-3 py-2 mb-3 text-sm bg-amber-500/15 text-amber-800 dark:text-amber-300"><${Icon} n="alert"/><span>${unknown} tahap belum punya tanggal (garis putus-putus merah). Isi tanggalnya agar lead time bisa dihitung.</span></div>`}
+      <div className="bg-s bd rounded-xl overflow-x-auto">
+        <table className="w-full text-sm" style=${{minWidth:900}}>
+          <thead><tr className="bg-s2 text-left text-xs tx2 uppercase">${['Tiket','Riwayat status · tanggal masuk · lama di status','Total',''].map(h=>html`<th key=${h} className="px-3 py-2 font-semibold">${h}</th>`)}</tr></thead>
+          <tbody>
+            ${rows.length===0&&html`<tr><td colSpan="4" className="px-3 py-10 text-center tx2">Tidak ada tiket yang cocok.</td></tr>`}
+            ${rows.map(r=>{const {t,lg,sp}=r;const tot=totalOf(r);const ended=TERMINAL.includes(lg[lg.length-1].s);
+              return html`<tr key=${t.id} className="bdb align-top">
+                <td className="px-3 py-3" style=${{maxWidth:260}}><div className="mono text-xs tx2">${t.id}</div><div className="font-medium">${t.title}</div><div className="mt-1"><${Badge} c=${CAT_UI[t.cat][1]} icon=${CAT_UI[t.cat][0]}>${t.cat}<//></div></td>
+                <td className="px-3 py-3"><div className="flex flex-wrap items-stretch gap-1.5">
+                  ${lg.map((e,i)=>html`<${React.Fragment} key=${i}>
+                    ${i>0&&html`<span className="self-center tx2">\u203a</span>`}
+                    <div className="rounded-lg bd bg-s px-2 py-1.5 text-xs" style=${{minWidth:122}}>
+                      <div className="flex items-center justify-between gap-1"><${Badge} c=${(ST_UI[e.s]||ST_UI.Open)[1]}>${e.s}<//>${(i>0&&i<lg.length-1)&&html`<button title="Hapus tahap ini" aria-label="Hapus tahap" className="tx2 hover:text-red-600" onClick=${()=>delEntry(t.id,i)}><${Icon} n="x" s=${12}/></button>`}</div>
+                      <${DateInput} optional=${true} ph="isi tanggal" label=${'Tanggal '+e.s} value=${e.d||''} onChange=${v=>setEntry(t.id,i,v)} wrapCls="flex mt-1" className="rounded border-0 bg-transparent text-xs" style=${{padding:'1px 0',width:74,...(e.d?{}:{outline:'1px dashed #dc2626'})}}/>
+                      <div className="tx2 mt-0.5">${sp[i].days!=null?(sp[i].running?'berjalan ':'')+sp[i].days+' hari kerja':(sp[i].end?'selesai':'\u2014')}</div>
+                    </div><//>`)}
+                </div></td>
+                <td className="px-3 py-3 whitespace-nowrap text-xs">${tot!=null?html`<div className="font-semibold text-sm">${tot} hari kerja</div><div className="tx2">${ended?'sampai ditutup':'berjalan'}</div>`:html`<span className="tx2">\u2014</span>`}</td>
+                <td className="px-3 py-3 whitespace-nowrap">${lg.length>=2&&html`<button className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bd text-xs hover:bg-s2" onClick=${()=>setAdding(t)} title="Tambah tahap yang terlewat"><${Icon} n="plus" s=${12}/>Tahap</button>`}</td>
+              </tr>`;})}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs tx2 mt-3">Menampilkan ${rows.length} dari ${tickets.length} tiket · tanggal pertama = tanggal raise, tanggal berikutnya terisi otomatis saat status diubah di tracker · perubahan tersimpan bersama data tiket (Simpan ke Excel)</p>
+    </div></div>
+    ${adding&&html`<${AddStage} t=${adding} onSave=${(s,d)=>addEntry(adding.id,s,d)} onClose=${()=>setAdding(null)}/>`}
+  </div>`;
+}
+function App(){
+  const init=useRef(null);if(!init.current)init.current=loadInit();
+  const [tickets,setTickets]=useState(init.current.tickets);
+  const [dirty,setDirty]=useState(init.current.dirty);
+  const [backupTs,setBackupTs]=useState(init.current.ts);
+  const [fhName,setFhName]=useState('');
+  const [fl,setFl]=useState({cat:"",sub:"",status:[],sys:"",q:""});
+  const [modal,setModal]=useState(null);
+  const [csvView,setCsvView]=useState(null);
+  const [lb,setLb]=useState(null);
+  const [trAsk,setTrAsk]=useState(null);
+  const [closeAsk,setCloseAsk]=useState(null);
+  const [resetAsk,setResetAsk]=useState(false);
+  const [logOpen,setLogOpen]=useState(false);
+  const [todoOpen,setTodoOpen]=useState(false);
+  const [todoMounted,setTodoMounted]=useState(false);
+  const [todoInfo,setTodoInfo]=useState({n:0,dirty:false});
+  useEffect(()=>{const rd=()=>{try{const o=JSON.parse(localStorage.getItem('todolist-excel-v2')||'null');const n=((o&&o.tasks)||[]).filter(t=>!t.done).length,d=!!(o&&o.dirty);setTodoInfo(p=>p.n===n&&p.dirty===d?p:{n,dirty:d})}catch(e){}};rd();const i=setInterval(rd,1500);return()=>clearInterval(i)},[]);
+  const [delId,setDelId]=useState(null);
+  const [toast,setToast]=useState(init.current.msg||"");
+  const [page,setPage]=useState(1);
+  const [ps,setPs]=useState(10);
+  useEffect(()=>{setPage(1)},[fl,ps]);
+  const ticketsRef=useRef(tickets),dirtyRef=useRef(dirty),fhRef=useRef(null),first=useRef(true),cleanNext=useRef(false),saveT=useRef(null),fileIn=useRef(null),prevRef=useRef(tickets),skipAsk=useRef(false);
+  ticketsRef.current=tickets;dirtyRef.current=dirty;
+  const writeBackup=(ts,d)=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify({v:2,ts:Date.now(),dirty:d,tickets:ts}))}catch(e){ok=false}setBackupTs(ok?Date.now():0)};
+  const markSaved=()=>{setDirty(false);writeBackup(ticketsRef.current,false)};
+  const writeFile=async h=>{const out=XLSX.write(buildWb(ticketsRef.current),{bookType:'xlsx',type:'array'});const w=await h.createWritable();await w.write(out);await w.close()};
+  useEffect(()=>{
+    if(first.current){first.current=false;return}
+    const d=!cleanNext.current;cleanNext.current=false;
+    const prev=prevRef.current;prevRef.current=tickets;
+    if(d&&!skipAsk.current){
+      const nt=tickets.find(t=>TERMINAL.includes(t.status)&&!TERMINAL.includes((prev.find(x=>x.id===t.id)||{}).status));
+      if(nt){if(fhRef.current)setToast(nt.id+' ditutup \u00b7 disimpan otomatis ke file Excel');else setCloseAsk({id:nt.id,status:nt.status})}
+    }
+    skipAsk.current=false;
+    setDirty(d);writeBackup(tickets,d);
+    clearTimeout(saveT.current);
+    if(d&&fhRef.current)saveT.current=setTimeout(async()=>{try{await writeFile(fhRef.current);markSaved()}catch(e){setToast('Gagal simpan otomatis ke file Excel')}},700);
+  },[tickets]);
+  useEffect(()=>{const h=e=>{if(dirtyRef.current){e.preventDefault();e.returnValue='';return''}};window.addEventListener('beforeunload',h);return()=>window.removeEventListener('beforeunload',h)},[]);
+  useEffect(()=>{document.title=(dirty?'* ':'')+'SAP MM Request & Issue Tracker'},[dirty]);
+  const noLib=()=>{if(typeof XLSX==='undefined'){setToast('Library Excel belum termuat (butuh koneksi internet)');return true}return false};
+  const dlExcel=async()=>{
+    const out=XLSX.write(buildWb(ticketsRef.current),{bookType:'xlsx',type:'array'});
+    try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:'sap-mm-tracker.xlsx',data:out});return true}}catch(e){if(e&&e.code==='declined')return false}
+    XLSX.writeFile(buildWb(ticketsRef.current),'sap-mm-tracker.xlsx');return true;
+  };
+  const saveExcel=async()=>{
+    if(noLib())return;
+    if(hasFSA){
+      try{
+        let h=fhRef.current;
+        if(!h){h=await window.showSaveFilePicker({suggestedName:'sap-mm-tracker.xlsx',types:XLSX_TYPES});fhRef.current=h;setFhName(h.name)}
+        await writeFile(h);markSaved();setToast('Tersimpan ke '+h.name);return;
+      }catch(e){if(e&&e.name==='AbortError')return}
+    }
+    try{if(await dlExcel()){markSaved();setToast('File Excel diunduh')}}catch(e){setToast('Gagal menyimpan: '+(e.message||e))}
+  };
+  const loadRows=buf=>{
+    const wb=XLSX.read(buf,{type:'array'});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false});
+    const used=new Set();
+    const ts=rows.filter(r=>String(r['Judul']||'').trim()).map(r=>rowToTicket(r,used));
+    if(!ts.length)throw new Error('kosong');
+    cleanNext.current=true;setTickets(ts);return ts.length;
+  };
+  const openExcel=async()=>{
+    if(noLib())return;
+    if(dirtyRef.current&&!window.confirm('Ada perubahan yang belum disimpan ke Excel. Muat file dan timpa data saat ini?'))return;
+    if(hasFSA){
+      try{
+        const [h]=await window.showOpenFilePicker({types:XLSX_TYPES});
+        const f=await h.getFile();const n=loadRows(await f.arrayBuffer());
+        fhRef.current=h;setFhName(h.name);setToast(n+' tiket dimuat dari '+f.name);return;
+      }catch(e){if(e&&e.name==='AbortError')return;if(e&&e.message==='kosong'){setToast('Tidak ada tiket valid di file ini (kolom Judul kosong)');return}}
+    }
+    if(fileIn.current)fileIn.current.click();
+  };
+  const onPick=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{setToast(loadRows(r.result)+' tiket dimuat dari '+f.name)}catch(err){setToast('File Excel tidak bisa dibaca atau tidak berisi tiket')}};
+    r.readAsArrayBuffer(f);e.target.value='';
+  };
+  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(""),3000);return()=>clearTimeout(t)},[toast]);
+
+  const base=useMemo(()=>{
+    const q=fl.q.trim().toLowerCase();
+    return tickets.filter(t=>(!fl.cat||t.cat===fl.cat)&&(!fl.sub||t.sub===fl.sub)&&(!fl.sys||t.sys===fl.sys)&&
+      (!q||[t.id,t.title,t.desc,t.tcode,t.tr,t.notes].join(" ").toLowerCase().includes(q)));
+  },[tickets,fl.cat,fl.sub,fl.sys,fl.q]);
+  const list=useMemo(()=>fl.status.length?base.filter(t=>fl.status.includes(t.status)):base,[base,fl.status]);
+
+  const pages=Math.max(1,Math.ceil(list.length/ps));
+  const cur=Math.min(page,pages);
+  const rows=list.slice((cur-1)*ps,cur*ps);
+  const noTr=tickets.filter(t=>needsTR(t,t.status)).length;
+  const live=tickets.filter(t=>t.status!=="Cancelled");
+  const gs=PROG_G.map(g=>({...g,n:live.filter(t=>g.s.includes(t.status)).length}));
+  const tot=live.length,doneN=gs[0].n,pct=tot?Math.round(doneN*100/tot):0,canc=tickets.length-tot;
+  const active=t=>!TERMINAL.includes(t.status);
+  const setF=(k,v)=>setFl(p=>({...p,[k]:v}));
+  const toggle=(k,v)=>setFl(p=>k==="status"?{...p,status:p.status.includes(v)?p.status.filter(x=>x!==v):[...p.status,v]}:{...p,[k]:p[k]===v?"":v});
+  const upd=(id,patch)=>setTickets(ts=>ts.map(t=>t.id===id?applyStatus(t,patch):t));
+  const changeStatus=(t,s)=>{if(needsTR(t,s))setTrAsk({id:t.id,status:s});else upd(t.id,{status:s})};
+  const save=t=>{
+    if(t.id){upd(t.id,t);setToast(t.id+" diperbarui")}
+    else{
+      const n=Math.max(0,...tickets.map(x=>parseInt(x.id.split("-")[1])||0))+1;
+      const id="MM-"+String(n).padStart(3,"0");
+      setTickets(ts=>[{...t,id,date:t.date||todayStr(),closed:TERMINAL.includes(t.status)?(t.closed||todayStr()):"",log:[{s:t.status,d:t.date||todayStr(),i:1}]},...ts]);setToast(id+" dibuat");
+    }
+    setModal(null);
+  };
+  const blank={id:"",date:todayStr(),closed:"",due:"",sys:"DEV",noTR:false,title:"",desc:"",cat:"Support",sub:"Purchasing",tcode:"",prio:"Medium",status:"Open",tr:"",notes:""};
+
+  const exportCsv=async()=>{
+    const data=csvOf(list);
+    try{
+      const d=window.claude&&await window.claude.use("downloads");
+      if(d){await d.save({filename:"sap-mm-tickets-"+TODAY+".csv",data});setToast("CSV diekspor ("+list.length+" tiket)");return}
+    }catch(e){if(e&&e.code==="declined")return}
+    setCsvView(data);
+  };
+
+  const Kpi=({k,v,label,count,sub,icon,cls,compact})=>{
+    const on=k==="status"?fl.status.includes(v):fl[k]===v;
+    return html`<button onClick=${()=>toggle(k,v)} title=${label} className=${"text-left bg-s rounded-xl transition hover:shadow-md "+(compact?"p-2.5 ":"p-3 ")+(on?"ring-2 ring-[var(--ac)]":"bd")}>
+      <div className="flex items-start justify-between gap-1"><span className="text-xs tx2 font-medium leading-tight">${label}</span><span className=${"rounded-lg shrink-0 "+(compact?"p-1 ":"p-1.5 ")+cls}><${Icon} n=${icon} s=${compact?12:14}/></span></div>
+      <div className=${(compact?"text-xl":"text-2xl")+" font-bold mt-1"}>${count}</div>${!compact&&html`<div className="text-xs tx2">${sub}</div>`}</button>`;
+  };
+
+  return html`<div className="max-w-7xl mx-auto p-4 sm:p-6">
+    <header className="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div className="flex items-center gap-3">
+        <img src=${SAP_LOGO} alt="SAP" style=${{height:40,width:"auto",display:"block"}}/>
+        <div><h1 className="text-xl font-bold leading-tight">SAP MM Request & Issue Tracker</h1><p className="text-sm tx2">Support · Enhancement · Bug Fixing — jurnal kerja Functional Consultant MM</p></div>
+      </div>
+      <div className="flex gap-2">
+        <button onClick=${()=>{setTodoMounted(true);setTodoOpen(true)}} className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bd bg-s text-sm hover:bg-s2"><${Icon} n="checklist"/>To Do List${todoInfo.n>0&&html`<span className="rounded-full px-1.5 text-xs font-semibold ac">${todoInfo.n}</span>`}${todoInfo.dirty&&html`<span title="Ada perubahan To Do yang belum disimpan ke Excel" className="absolute rounded-full" style=${{top:-3,right:-3,width:10,height:10,background:"#e08a00"}}></span>`}</button>
+        <button onClick=${()=>setLogOpen(true)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bd bg-s text-sm hover:bg-s2" title="Log perubahan status dan lead time per status"><${Icon} n="history"/>Log Transaksi</button>
+        <button onClick=${exportCsv} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bd bg-s text-sm hover:bg-s2"><${Icon} n="download"/>Ekspor CSV</button>
+        <button onClick=${()=>setModal(blank)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg ac text-sm font-medium"><${Icon} n="plus"/>Request Baru</button>
+      </div>
+    </header>
+
+    <div className="flex flex-wrap items-center gap-2 mb-5 text-sm">
+      <button onClick=${openExcel} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bd bg-s hover:bg-s2"><${Icon} n="folder"/>Buka Excel</button>
+      <button onClick=${saveExcel} className=${"inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium "+(dirty?"":"bd bg-s hover:bg-s2")} style=${dirty?{background:"#e08a00",color:"#1a1200"}:{}}><${Icon} n="save"/>${dirty?"Simpan ke Excel *":"Simpan ke Excel"}</button>
+      ${dirty&&html`<span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style=${{background:"#e08a00",color:"#1a1200"}}>Belum disimpan ke Excel</span>`}
+      <span className="tx2 text-xs sm:ml-auto">${fhName?"Tersimpan otomatis ke "+fhName:(hasFSA?"Belum ada file terhubung":"Klik Simpan untuk mengunduh .xlsx")}${backupTs?" \u00b7 Cadangan otomatis di browser: "+hhmm(backupTs)+(dirty?" (belum di file Excel)":" (sama dengan file Excel)"):""}</span>
+      <input ref=${fileIn} type="file" accept=".xlsx,.xls" className="hidden" onChange=${onPick}/>
+    </div>
+    <div className="bg-s bd rounded-xl px-3 py-2.5 mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-2 text-sm">
+        <span><b>Penyelesaian Keseluruhan: ${pct}%</b> <span className="tx2">(${doneN} dari ${tot} tiket selesai${canc?" \u00b7 "+canc+" dibatalkan tidak dihitung":""})</span></span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tx2">
+          ${gs.map(g=>{const on=fl.status.length===g.s.length&&g.s.every(x=>fl.status.includes(x));return html`<button key=${g.k} title="Klik untuk memfilter tabel" onClick=${()=>setFl(p=>({...p,status:on?[]:g.s}))} className=${"inline-flex items-center gap-1 rounded px-1 "+(on?"font-semibold":"hover:underline")} style=${on?{color:"var(--tx)"}:{}}><span className="inline-block rounded-full" style=${{width:8,height:8,background:g.c}}></span>${g.k} ${g.n}</button>`})}
+        </div>
+      </div>
+      <div role="img" aria-label=${"Penyelesaian "+pct+" persen"} className="flex w-full overflow-hidden rounded-full bg-s2" style=${{height:10}}>
+        ${tot>0&&gs.filter(g=>g.n>0).map(g=>html`<div key=${g.k} title=${g.k+": "+g.n+" tiket ("+Math.round(g.n*100/tot)+"%)"} style=${{width:(g.n*100/tot)+"%",background:g.c}}></div>`)}
+      </div>
+    </div>
+    <section className="mb-2 text-xs font-semibold tx2 uppercase tracking-wide">Tiket aktif per kategori</section>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      ${CATS.map(c=>html`<${Kpi} key=${c} k="cat" v=${c} label=${c} icon=${CAT_UI[c][0]} cls=${CAT_UI[c][1]}
+        count=${tickets.filter(t=>t.cat===c&&active(t)).length} sub=${"dari "+tickets.filter(t=>t.cat===c).length+" total"}/>`)}
+    </div>
+    <section className="mb-2 text-xs font-semibold tx2 uppercase tracking-wide">Berdasarkan status <span className="normal-case font-normal">\u00b7 klik kartu untuk memfilter, boleh lebih dari satu</span>${fl.status.length>0&&html`<button className="normal-case font-normal underline ml-2" onClick=${()=>setFl(p=>({...p,status:[]}))}>hapus pilihan status (${fl.status.length})</button>`}</section>
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-5">
+      ${STATS.map(s=>html`<${Kpi} compact=${true} key=${s} k="status" v=${s} label=${s} icon=${ST_UI[s][0]} cls=${ST_UI[s][1]}
+        count=${tickets.filter(t=>t.status===s).length} sub="tiket"/>`)}
+    </div>
+
+    ${noTr>0&&html`<div className="flex items-center gap-2 rounded-xl px-3 py-2 mb-3 text-sm bg-amber-500/15 text-amber-800 dark:text-amber-300"><${Icon} n="alert"/><span>${noTr} tiket berstatus Testing, Submitted to Prod, atau Completed belum punya nomor TR. Lengkapi, atau centang “Tidak perlu TR”.</span></div>`}
+    <div className="bg-s bd rounded-xl p-3 mb-3 grid grid-cols-1 md:grid-cols-12 gap-2">
+      <div className="md:col-span-4 relative"><span className="absolute left-2.5 top-2.5 tx2"><${Icon} n="search"/></span>
+        <input className="inp" style=${{paddingLeft:32}} placeholder="Cari judul, T-Code, TR, catatan…" value=${fl.q} onChange=${e=>setF("q",e.target.value)}/></div>
+      <select className="inp md:col-span-2" value=${fl.cat} onChange=${e=>setF("cat",e.target.value)}><option value="">Semua kategori</option>${CATS.map(o=>html`<option key=${o}>${o}</option>`)}</select>
+      <select className="inp md:col-span-3" value=${fl.sub} onChange=${e=>setF("sub",e.target.value)}><option value="">Semua sub-modul</option>${SUBS.map(o=>html`<option key=${o}>${o}</option>`)}</select>
+      <select className="inp md:col-span-2" value=${fl.sys} onChange=${e=>setF("sys",e.target.value)}><option value="">Semua sistem</option>${["DEV","QAS","PRD"].map(o=>html`<option key=${o}>${o}</option>`)}</select>
+      <button className="md:col-span-1 text-sm rounded-lg bd hover:bg-s2" onClick=${()=>setFl({cat:"",sub:"",status:[],sys:"",q:""})}>Reset</button>
+    </div>
+
+    <div className="bg-s bd rounded-xl overflow-x-auto">
+      <table className="w-full text-sm" style=${{minWidth:1300}}>
+        <thead><tr className="bg-s2 text-left text-xs tx2 uppercase">
+          ${["ID","Issue","Kategori","Sub-Modul","Prioritas","Due Date","Status","Sistem","TR","Close / Lama",""].map(h=>html`<th key=${h} className="px-3 py-2 font-semibold">${h}</th>`)}
+        </tr></thead>
+        <tbody>
+          ${list.length===0&&html`<tr><td colSpan="11" className="px-3 py-10 text-center tx2">Tidak ada tiket yang cocok dengan filter.</td></tr>`}
+          ${rows.map(t=>html`<tr key=${t.id} className="bdb align-top hover:bg-s2/60">
+            <td className="px-3 py-3 mono text-xs whitespace-nowrap">${t.id}</td>
+            <td className="px-3 py-3" style=${{maxWidth:340}}>
+              <button className="font-medium text-left hover:underline" onClick=${()=>setModal(t)}>${t.title}</button>${(t.images||[]).length>0&&html`<span className="inline-flex items-center gap-0.5 tx2 text-xs align-middle ml-1.5" title="Lampiran gambar"><${Icon} n="image" s=${13}/>${t.images.length}</span>`}
+              ${t.tcode&&html`<div className="mono text-xs tx2 mt-0.5">${t.tcode}</div>`}</td>
+            <td className="px-3 py-3"><${Badge} c=${CAT_UI[t.cat][1]} icon=${CAT_UI[t.cat][0]}>${t.cat}<//></td>
+            <td className="px-3 py-3 text-xs">${t.sub}</td>
+            <td className="px-3 py-3"><${Badge} c=${PR_UI[t.prio]}>${t.prio}<//></td>
+            <td className="px-3 py-3 text-xs whitespace-nowrap"><${DateInput} optional=${true} ph="+ due" label="Due date" value=${t.due||""} onChange=${v=>upd(t.id,{due:v})} wrapCls="flex" className="rounded border-0 bg-transparent tx2 text-xs" style=${{padding:"1px 0",width:70}}/>${(t.due&&!TERMINAL.includes(t.status)&&t.due<todayStr())&&html`<div className="text-red-600 font-semibold mt-0.5">Lewat due</div>`}</td>
+            <td className="px-3 py-3"><select aria-label="Ubah status" value=${t.status} onChange=${e=>changeStatus(t,e.target.value)}
+              className=${"rounded-full px-2 py-1 text-xs font-medium border-0 cursor-pointer "+ST_UI[t.status][1]}>
+              ${STATS.map(s=>html`<option key=${s} value=${s} style=${{color:"#111",background:"#fff"}}>${s}</option>`)}</select></td>
+            <td className="px-3 py-3"><select aria-label="Posisi landscape" value=${t.sys||""} onChange=${e=>upd(t.id,{sys:e.target.value})} className=${"rounded-md px-1.5 py-1 text-xs font-bold border-0 cursor-pointer "+SYS_UI[t.sys||""]}>${["","DEV","QAS","PRD"].map(s=>html`<option key=${s} value=${s} style=${{color:"#111",background:"#fff"}}>${s||"—"}</option>`)}</select></td>
+            <td className="px-3 py-3 mono text-xs">${parseTR(t.tr).length?parseTR(t.tr).map(x=>html`<div key=${x}>${x}</div>`):(t.noTR?html`<span className="tx2">Tanpa TR</span>`:(needsTR(t,t.status)?html`<button onClick=${()=>setModal(t)} title="Klik untuk mengisi TR"><${Badge} c="bg-amber-500/20 text-amber-700 dark:text-amber-300" icon="alert">TR belum ada<//></button>`:html`<span className="tx2">—</span>`))}</td>
+            <td className="px-3 py-3 text-xs whitespace-nowrap">${TERMINAL.includes(t.status)
+              ?html`<${DateInput} label="Tanggal close" value=${t.closed||""} onChange=${v=>upd(t.id,{closed:v})} wrapCls="flex" className="rounded border-0 bg-transparent tx2 text-xs" style=${{padding:"1px 0",width:70}}/><div className="font-semibold mt-0.5">${t.closed?dur(t.date,t.closed)+" hari kerja":"—"}</div>`
+              :html`<span className="tx2">berjalan ${dur(t.date,todayStr())} hari kerja</span>`}</td>
+            <td className="px-3 py-3 whitespace-nowrap">
+              <button className="p-1.5 rounded hover:bg-s2" title="Edit" onClick=${()=>setModal(t)}><${Icon} n="pencil"/></button>
+              ${delId===t.id
+                ?html`<button className="text-xs px-2 py-1 rounded bg-red-600 text-white" onClick=${()=>{setTickets(ts=>ts.filter(x=>x.id!==t.id));setDelId(null);setToast(t.id+" dihapus")}}>Hapus?</button>`
+                :html`<button className="p-1.5 rounded hover:bg-s2 text-red-600" title="Hapus" onClick=${()=>{setDelId(t.id);setTimeout(()=>setDelId(null),3000)}}><${Icon} n="trash"/></button>`}
+            </td></tr>`)}
+        </tbody>
+      </table>
+    </div>
+    <div className="flex flex-wrap items-center justify-between gap-3 mt-3 text-sm">
+      <div className="flex flex-wrap items-center gap-2 tx2"><span>Tampilkan</span>
+        <select aria-label="Jumlah data per halaman" className="inp" style=${{width:"auto",padding:"4px 8px"}} value=${ps} onChange=${e=>setPs(+e.target.value)}>${[10,15,25].map(n=>html`<option key=${n} value=${n}>${n}</option>`)}</select>
+        <span>per halaman · data ${list.length?(cur-1)*ps+1:0}–${Math.min(cur*ps,list.length)} dari ${list.length}</span></div>
+      <div className="flex flex-wrap items-center gap-1">
+        <button disabled=${cur===1} onClick=${()=>setPage(cur-1)} className="px-2.5 py-1.5 rounded-lg bd bg-s hover:bg-s2 disabled:opacity-40 disabled:cursor-not-allowed">Sebelumnya</button>
+        ${pageList(cur,pages).map((p,i)=>p==='…'
+          ?html`<span key=${'e'+i} className="px-1 tx2">…</span>`
+          :html`<button key=${p} onClick=${()=>setPage(p)} aria-current=${p===cur?'page':undefined} className=${"min-w-[34px] px-2 py-1.5 rounded-lg "+(p===cur?"ac font-semibold":"bd bg-s hover:bg-s2")}>${p}</button>`)}
+        <button disabled=${cur===pages} onClick=${()=>setPage(cur+1)} className="px-2.5 py-1.5 rounded-lg bd bg-s hover:bg-s2 disabled:opacity-40 disabled:cursor-not-allowed">Berikutnya</button>
+      </div></div>
+    <div className="flex flex-wrap items-center justify-between gap-2 mt-3 text-xs tx2">
+      <span>Total ${list.length} dari ${tickets.length} tiket · ekspor CSV memuat semua hasil filter, bukan hanya halaman ini · data tersimpan di browser ini</span>
+      <button className="underline" onClick=${()=>setResetAsk(true)}>Reset ke data dummy</button>
+    </div>
+
+    ${modal&&html`<${Form} init=${modal} onSave=${save} onClose=${()=>setModal(null)} onView=${setLb}/>`}
+    ${trAsk&&tickets.find(x=>x.id===trAsk.id)&&html`<${TrPrompt} t=${tickets.find(x=>x.id===trAsk.id)} status=${trAsk.status} onCancel=${()=>setTrAsk(null)} onOk=${p=>{upd(trAsk.id,{...p,status:trAsk.status});setToast(trAsk.id+" → "+trAsk.status);setTrAsk(null)}}/>`}
+    ${closeAsk&&html`<${Modal} title=${"Tiket "+closeAsk.id+" ditutup"} onClose=${()=>setCloseAsk(null)}>
+      <p className="text-sm mb-1">Status <b>${closeAsk.status}</b> sudah tercatat.</p>
+      <p className="text-sm tx2">Perubahan ini baru tersimpan sebagai cadangan di browser. <b style=${{color:"var(--tx)"}}>Apakah sudah disimpan ke file Excel?</b></p>
+      <div className="flex justify-end gap-2 mt-5">
+        <button className="px-4 py-2 rounded-lg bd text-sm hover:bg-s2" onClick=${()=>setCloseAsk(null)}>Nanti</button>
+        <button autoFocus className="px-4 py-2 rounded-lg ac text-sm font-medium" onClick=${()=>{setCloseAsk(null);saveExcel()}}>Simpan ke Excel sekarang</button>
+      </div><//>`}
+    ${resetAsk&&html`<${Modal} title="Reset ke data dummy?" onClose=${()=>setResetAsk(false)}>
+      <p className="text-sm">Semua <b>${tickets.length} tiket</b> saat ini akan diganti dengan 5 data contoh. Tindakan ini tidak bisa dibatalkan.</p>
+      ${dirty&&html`<p className="text-sm mt-3 rounded-lg px-3 py-2" style=${{background:"rgba(224,138,0,.18)",color:"var(--tx)"}}>Ada perubahan yang <b>belum disimpan ke Excel</b>. Simpan dulu agar data tidak hilang.</p>`}
+      <div className="flex flex-wrap justify-end gap-2 mt-5">
+        <button autoFocus className="px-4 py-2 rounded-lg bd text-sm hover:bg-s2" onClick=${()=>setResetAsk(false)}>Batal</button>
+        ${dirty&&html`<button className="px-4 py-2 rounded-lg bd text-sm hover:bg-s2" onClick=${()=>{setResetAsk(false);saveExcel()}}>Simpan ke Excel dulu</button>`}
+        <button className="px-4 py-2 rounded-lg text-sm font-medium" style=${{background:"#dc2626",color:"#fff"}} onClick=${()=>{skipAsk.current=true;setTickets(SEED);setResetAsk(false);setToast("Data dummy dikembalikan")}}>Ya, reset</button>
+      </div><//>`}
+    ${todoMounted&&html`<div className="fixed inset-0 z-[75] flex-col" style=${{background:"var(--bg)",display:todoOpen?"flex":"none",paddingTop:"env(safe-area-inset-top,0px)"}}>
+      <div className="flex items-center justify-between gap-2 px-4 py-2 bg-s bdb"><div className="flex items-center gap-2 font-semibold"><${Icon} n="checklist" s=${18}/>To Do List</div>
+        <button onClick=${()=>setTodoOpen(false)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bd text-sm hover:bg-s2"><${Icon} n="x" s=${14}/>Kembali ke Tracker</button></div>
+      <iframe title="To Do List" srcDoc=${TODO_HTML} allow="clipboard-write" className="flex-1 w-full border-0" style=${{background:"var(--bg)"}}/></div>`}
+    ${logOpen&&html`<${LogPanel} tickets=${tickets} setTickets=${setTickets} onClose=${()=>setLogOpen(false)} notify=${setToast}/>`}
+    ${lb&&html`<div className="fixed inset-0 z-[70] flex items-center justify-center p-4" style=${{background:'rgba(0,0,0,.88)'}} onClick=${()=>setLb(null)}><img src=${imgSrc(lb)} alt=${lb.name} className="rounded" style=${{maxWidth:'100%',maxHeight:'100%'}}/><button aria-label="Tutup" className="absolute rounded-full p-2" style=${{top:16,right:16,background:'#fff',color:'#111'}}><${Icon} n="x" s=${18}/></button></div>`}
+    ${csvView&&html`<${Modal} title="Ekspor CSV" wide=${true} onClose=${()=>setCsvView(null)}>
+      <p className="text-sm tx2 mb-2">Unduhan langsung tidak tersedia di tampilan ini. Salin teks di bawah, tempel ke Notepad, simpan sebagai .csv, lalu buka di Excel.</p>
+      <textarea readOnly className="inp mono" rows="12" value=${csvView} onFocus=${e=>e.target.select()}/>
+      <div className="flex justify-end mt-3"><button className="px-4 py-2 rounded-lg ac text-sm" onClick=${()=>{try{navigator.clipboard.writeText(csvView);setToast("CSV disalin")}catch(e){setToast("Pilih teks lalu salin manual")}}}>Salin</button></div><//>`}
+    ${toast&&html`<div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-lg text-sm shadow-lg" style=${{background:"#111827",color:"#fff"}}>${toast}</div>`}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
